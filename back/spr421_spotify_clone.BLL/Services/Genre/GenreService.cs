@@ -25,7 +25,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
         {
             if(await _genreRepository.IsExistsAsync(dto.Name))
             {
-                _logger.LogWarning("Спроба додати жанр з існуючою назвою: {GenreName}", dto.Name);
+                _logger.LogWarning($"Спроба додати жанр з існуючою назвою: {dto.Name}");
 
                 return new ServiceResponse
                 {
@@ -51,6 +51,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
         {
             if (await _genreRepository.IsExistsAsync(dto.Name))
             {
+                _logger.LogError($"Жанр з назвою '{dto.Name}' вже існує");
                 return new ServiceResponse
                 {
                     IsSuccess = false,
@@ -63,6 +64,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
 
             if (entity == null)
             {
+                _logger.LogError($"Жанр з id '{dto.Id}' не знайдено");
                 return new ServiceResponse
                 {
                     IsSuccess = false,
@@ -74,7 +76,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
             entity = _mapper.Map(dto, entity);
 
             await _genreRepository.UpdateAsync(entity);
-
+            _logger.LogInformation($"Жанр '{dto.Name}' оновлено");
             return new ServiceResponse
             {
                 Message = $"Жанр '{dto.Name}' оновлено"
@@ -98,7 +100,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
             }
 
             await _genreRepository.DeleteAsync(entity);
-
+            _logger.LogInformation($"Жанр '{entity.Name}' видалено");
             return new ServiceResponse
             {
                 Message = $"Жанр '{entity.Name}' видалено"
@@ -112,7 +114,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
                 .ToListAsync();
 
             var dtos = _mapper.Map<List<GenreDto>>(entities);
-
+            _logger.LogInformation($"Жанри отримано");
             return new ServiceResponse
             {
                 Message = "Жанри отримано",
@@ -149,7 +151,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
             }
 
             var dto = _mapper.Map<GenreDto>(entity);
-
+            _logger.LogInformation("Жанр отримано");
             return new ServiceResponse
             {
                 Message = "Жанр отримано",
@@ -163,6 +165,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
 
             if (entity == null)
             {
+                _logger.LogWarning($"Жанр {name} не знайдено");
                 return new ServiceResponse
                 {
                     IsSuccess = false,
@@ -172,7 +175,7 @@ namespace spr421_spotify_clone.BLL.Services.Genre
             }
 
             var dto = _mapper.Map<GenreDto>(entity);
-
+            _logger.LogInformation("Жанр отримано");
             return new ServiceResponse
             {
                 Message = "Жанр отримано",

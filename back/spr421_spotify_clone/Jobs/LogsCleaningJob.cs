@@ -17,7 +17,7 @@ namespace spr421_spotify_clone.Jobs
                 {
                     var fileInfo = new FileInfo(file);
                     var creationTime = fileInfo.CreationTime;
-                    if (DateTime.Now.AddMinutes(-5) > creationTime)
+                    if (DateTime.Now.AddMinutes(-5) > creationTime && fileInfo.Name != "Last.log")
                     {
                         File.Delete(file);
                     }

@@ -25,17 +25,17 @@ namespace spr421_spotify_clone.Jobs
 
         public async Task Execute(IJobExecutionContext context)
         {
-            var emails = _userManager.Users.Select(u => u.Email).ToList();
+            //var emails = _userManager.Users.Select(u => u.Email).ToList();
 
-            var message = new MailMessage();
-            message.From = new MailAddress(emailAddress);
-            foreach (var email in emails)
-            {
-                message.To.Add(email);
-            }
-            message.Subject = "Scheduled Email from Quartz.NET Job";
-            message.Body = "This is a test email sent from a Quartz.NET scheduled job.";
-            await _smtpClient.SendMailAsync(message);
+            //var message = new MailMessage();
+            //message.From = new MailAddress(emailAddress);
+            //foreach (var email in emails)
+            //{
+            //    message.To.Add(email);
+            //}
+            //message.Subject = "Scheduled Email from Quartz.NET Job";
+            //message.Body = "This is a test email sent from a Quartz.NET scheduled job.";
+            //await _smtpClient.SendMailAsync(message);
         }
     }
 }
